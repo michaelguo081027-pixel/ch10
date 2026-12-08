@@ -53,10 +53,10 @@ public class Fraction {
 		}
 	}
 	
-	public void reduce(Fraction f){
-		int n=f.getNum();
-		int d=f.getDenom();
-		int g=GCF(f.getNum(), f.getDenom());
+	public void reduce(){
+		int n=this.getNum();
+		int d=this.getDenom();
+		int g=GCF(this.getNum(), this.getDenom());
 		setNum(n/g);
 		setDenom(n/g);
 	}
@@ -65,6 +65,7 @@ public class Fraction {
 		int n = a.getNum() * b.getNum();
 		int d = a.getDenom() * b.getDenom();
 		Fraction product = new Fraction(n,d);
+		product.reduce();
 		return product;
 	}
 	
@@ -72,6 +73,7 @@ public class Fraction {
 		int n = a.getNum() * b.getDenom();
 		int d = a.getDenom() * b.getNum();
 		Fraction quotient = new Fraction(n,d);
+		quotient.reduce();
 		return quotient;
 	}
 	
